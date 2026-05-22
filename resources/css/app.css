@@ -71,52 +71,67 @@
         pointer-events: none;
         border-radius: 28px;
         background:
-            radial-gradient(ellipse at 50% 0%, rgba(245, 194, 75, 0.11), transparent 58%),
-            linear-gradient(90deg, transparent, rgba(18, 24, 32, 0.22) 18%, rgba(18, 24, 32, 0.26) 50%, rgba(18, 24, 32, 0.22) 82%, transparent);
+            radial-gradient(ellipse at 50% 0%, rgba(245, 194, 75, 0.08), transparent 58%),
+            linear-gradient(90deg, transparent, rgba(18, 24, 32, 0.18) 18%, rgba(18, 24, 32, 0.22) 50%, rgba(18, 24, 32, 0.18) 82%, transparent);
         mask-image: linear-gradient(180deg, black 0%, black 52%, transparent 100%);
     }
     .oz-card {
-        @apply rounded-lg border border-oz-border/90 bg-oz-surface/90 shadow-[0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-[1px];
-        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.78), rgba(19, 25, 33, 0.9));
+        @apply rounded-xl border border-oz-border/70 bg-oz-surface/95 shadow-[0_4px_24px_rgba(0,0,0,0.28),0_1px_3px_rgba(0,0,0,0.12)] backdrop-blur-sm;
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.82), rgba(19, 25, 33, 0.95));
     }
     .oz-card-title {
-        @apply border-b border-oz-border/90 px-4 py-3 text-sm font-semibold text-oz-ink-50;
-        background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+        @apply border-b border-oz-border/70 px-4 py-3.5 text-sm font-semibold text-oz-ink-50 tracking-wide;
+        background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+    }
+    .oz-card-glow {
+        @apply relative;
+    }
+    .oz-card-glow::before {
+        content: '';
+        @apply absolute -inset-px rounded-xl opacity-0 transition-opacity duration-300 pointer-events-none;
+        background: linear-gradient(135deg, rgba(245, 194, 75, 0.15), transparent 50%);
+    }
+    .oz-card-glow:hover::before {
+        @apply opacity-100;
     }
     .oz-info-row {
-        @apply flex h-10 min-w-0 items-center justify-between gap-3 border-b border-oz-border/85 px-4 text-sm last:border-b-0;
+        @apply flex h-11 min-w-0 items-center justify-between gap-3 border-b border-oz-border/60 px-4 text-sm last:border-b-0 transition-colors duration-150;
+    }
+    .oz-info-row:hover {
+        @apply bg-white/[0.02];
     }
     .oz-info-row > .oz-info-label {
-        @apply flex min-w-0 items-center gap-2 text-oz-ink-300 font-normal whitespace-nowrap;
+        @apply flex min-w-0 items-center gap-2.5 text-oz-ink-300 font-normal whitespace-nowrap;
     }
     .oz-info-row > .oz-info-value {
         @apply min-w-0 text-oz-ink-50 font-medium tabular-nums text-right;
     }
     .oz-side-link {
-        @apply flex items-center gap-2 px-4 py-2 text-sm text-oz-ink-300 transition-all duration-150 ease-oz hover:bg-white/[0.045] hover:text-oz-ink-50 hover:pl-5;
+        @apply flex items-center gap-2 px-4 py-2.5 text-sm text-oz-ink-300 transition-all duration-150 ease-oz hover:bg-white/[0.045] hover:text-oz-ink-50 hover:pl-5 rounded-md mx-2 mb-0.5;
     }
     .oz-side-link.is-active {
-        @apply bg-white/[0.055] pl-5 text-oz-ink-50;
+        @apply bg-white/[0.06] pl-5 text-oz-ink-50;
     }
     .oz-side-link::before {
-        content: '»';
-        @apply text-oz-gold-400 font-bold;
+        content: '';
+        @apply w-1 h-1 rounded-full bg-oz-ink-500 transition-all duration-150;
     }
     .oz-side-link:hover::before {
-        @apply text-oz-gold-400;
+        @apply bg-oz-gold-400 w-1.5;
     }
     .oz-side-link.is-active::before {
-        @apply text-oz-gold-400;
+        @apply bg-oz-gold-400 w-1.5 h-1.5;
     }
     .oz-pulse-dot {
-        @apply inline-block w-1.5 h-1.5 rounded-full bg-oz-green-500 animate-pulse-dot;
-        box-shadow: 0 0 6px theme('colors.oz.green-500');
+        @apply inline-block w-2 h-2 rounded-full bg-oz-green-500;
+        box-shadow: 0 0 8px theme('colors.oz.green-500'), 0 0 16px rgba(34, 197, 94, 0.3);
+        animation: pulse-dot 2s ease-in-out infinite;
     }
     .oz-main-tabs-wrap {
         @apply relative z-20 bg-transparent;
     }
     .oz-main-tabs {
-        @apply relative flex h-[44px] items-end justify-start gap-1 overflow-visible px-2 pt-1 sm:px-3;
+        @apply relative flex h-[48px] items-end justify-start gap-1.5 overflow-visible px-2 pt-1 sm:px-3;
     }
     .oz-main-tabs::before {
         content: '';
@@ -125,77 +140,95 @@
         right: 0;
         bottom: 0;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(245, 194, 75, 0.38) 14%, rgba(154, 167, 182, 0.24) 50%, rgba(245, 194, 75, 0.25) 86%, transparent);
+        background: linear-gradient(90deg, transparent, rgba(245, 194, 75, 0.25) 14%, rgba(154, 167, 182, 0.18) 50%, rgba(245, 194, 75, 0.18) 86%, transparent);
         pointer-events: none;
     }
     .oz-main-tabs > li {
         @apply flex-1 sm:flex-none;
     }
     .oz-tab {
-        @apply relative -mb-px inline-flex h-[35px] w-full min-w-0 items-center justify-center rounded-t-lg border border-b-0 border-[#202832] px-3 font-display text-lg uppercase tracking-wide text-[#203040] transition-all duration-150 ease-oz sm:w-auto sm:min-w-[148px] sm:px-5 sm:text-2xl;
-        background: linear-gradient(180deg, #f4f7fa 0%, #d9e0e6 52%, #bac4cd 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.95),
-            inset 0 -1px 0 rgba(0, 0, 0, 0.18),
-            0 -1px 0 rgba(255, 255, 255, 0.10),
-            0 6px 16px rgba(0, 0, 0, 0.18);
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+        @apply relative -mb-px inline-flex h-[38px] w-full min-w-0 items-center justify-center rounded-t-xl border border-b-0 border-oz-border/50 px-4 font-display text-lg uppercase tracking-wide text-oz-ink-300 transition-all duration-200 ease-oz sm:w-auto sm:min-w-[156px] sm:px-6 sm:text-xl;
+        background: linear-gradient(180deg, rgba(31, 40, 51, 0.9) 0%, rgba(20, 26, 34, 0.95) 100%);
+        box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.15);
     }
     .oz-tab:hover {
-        @apply text-[#0d2237];
-        background: linear-gradient(180deg, #ffffff 0%, #e8eef4 52%, #c6d0da 100%);
+        @apply text-oz-ink-50 border-oz-border/70;
+        background: linear-gradient(180deg, rgba(38, 48, 60, 0.95) 0%, rgba(26, 33, 42, 0.98) 100%);
         transform: translateY(-1px);
     }
     .oz-tab.is-active {
-        @apply h-[40px] border-[#26313d] text-[#0f334d];
-        background: linear-gradient(180deg, #ffffff 0%, #edf3f8 54%, #d6e0e8 100%);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 1),
-            inset 0 -3px 0 theme('colors.oz.gold-400'),
-            0 -1px 0 rgba(255, 255, 255, 0.18),
-            0 10px 22px rgba(0, 0, 0, 0.22);
+        @apply h-[42px] border-oz-gold-400/40 text-oz-gold-400;
+        background: linear-gradient(180deg, rgba(45, 56, 70, 0.98) 0%, rgba(31, 40, 51, 1) 100%);
+        box-shadow: 
+            0 -4px 20px rgba(245, 194, 75, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.05);
     }
     .oz-tab.is-active::after {
         content: '';
-        @apply absolute -bottom-px left-3 right-3 h-0.5 rounded-full bg-oz-gold-400;
+        @apply absolute -bottom-px left-4 right-4 h-0.5 rounded-full bg-oz-gold-400;
+        box-shadow: 0 0 8px rgba(245, 194, 75, 0.5);
     }
     .oz-subtab {
-        @apply relative rounded-md px-3 py-2 text-xs font-medium text-oz-ink-300 transition-all duration-150 ease-oz hover:bg-white/[0.045] hover:text-oz-ink-50 whitespace-nowrap;
+        @apply relative rounded-lg px-4 py-2.5 text-xs font-medium text-oz-ink-300 transition-all duration-200 ease-oz hover:bg-white/[0.05] hover:text-oz-ink-50 whitespace-nowrap;
     }
     .oz-subtab.is-active {
-        @apply bg-white/[0.06] text-oz-ink-50;
+        @apply bg-white/[0.07] text-oz-ink-50 shadow-sm;
     }
     .oz-subtab.is-active::after {
         content: '';
-        @apply absolute bottom-0 left-2 right-2 h-0.5 bg-oz-gold-400 rounded-full;
+        @apply absolute bottom-0.5 left-3 right-3 h-0.5 bg-oz-gold-400 rounded-full;
+        box-shadow: 0 0 6px rgba(245, 194, 75, 0.4);
     }
     .oz-quick-action {
-        @apply flex min-h-[104px] flex-col items-center justify-center gap-3 rounded-lg border border-oz-border/90 bg-oz-surface/90 p-4 text-center shadow-[0_10px_26px_rgba(0,0,0,0.20)] backdrop-blur-[1px] transition-all duration-200 ease-oz hover:-translate-y-0.5 hover:border-oz-gold-400/70 hover:bg-oz-surface-2/95;
-        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.86), rgba(19, 25, 33, 0.92));
+        @apply relative flex min-h-[110px] flex-col items-center justify-center gap-3 rounded-xl border border-oz-border/60 bg-oz-surface/95 p-5 text-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] backdrop-blur-sm transition-all duration-250 ease-oz overflow-hidden;
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.9), rgba(19, 25, 33, 0.95));
+    }
+    .oz-quick-action::before {
+        content: '';
+        @apply absolute inset-0 opacity-0 transition-opacity duration-300 pointer-events-none;
+        background: radial-gradient(ellipse at 50% 0%, rgba(245, 194, 75, 0.08), transparent 70%);
+    }
+    .oz-quick-action:hover {
+        @apply -translate-y-1 border-oz-gold-400/50 shadow-[0_8px_32px_rgba(0,0,0,0.28),0_0_0_1px_rgba(245,194,75,0.1)];
+    }
+    .oz-quick-action:hover::before {
+        @apply opacity-100;
     }
     .oz-quick-action .oz-qa-icon {
-        @apply flex h-11 w-11 items-center justify-center rounded-lg border border-oz-border bg-oz-surface-2 text-2xl text-oz-ink-50 transition-all duration-200 ease-oz;
+        @apply flex h-12 w-12 items-center justify-center rounded-xl border border-oz-border/70 bg-oz-surface-2 text-2xl text-oz-ink-50 transition-all duration-250 ease-oz shadow-inner;
     }
     .oz-quick-action:hover .oz-qa-icon {
-        @apply border-oz-ink-300 bg-oz-border;
+        @apply border-oz-gold-400/40 bg-oz-border text-oz-gold-400 scale-105;
     }
     .oz-quick-action .oz-qa-label {
-        @apply inline-flex min-h-[30px] w-full items-center justify-center rounded-md bg-oz-gold-400 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-oz-bg shadow-[inset_0_-1px_0_rgba(0,0,0,0.25)] transition-all duration-200 ease-oz;
+        @apply inline-flex min-h-[32px] w-full items-center justify-center rounded-lg bg-oz-gold-400 px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-oz-bg shadow-[inset_0_-2px_0_rgba(0,0,0,0.2),0_2px_8px_rgba(245,194,75,0.2)] transition-all duration-250 ease-oz;
     }
     .oz-quick-action:hover .oz-qa-label {
-        @apply bg-oz-amber-500;
+        @apply bg-oz-amber-500 shadow-[inset_0_-2px_0_rgba(0,0,0,0.25),0_4px_12px_rgba(245,158,11,0.3)];
     }
     .oz-btn {
-        @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium text-oz-ink-50 bg-oz-surface-2 border border-oz-border transition-colors duration-150 ease-oz hover:bg-oz-border hover:border-oz-ink-500;
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-oz-ink-50 bg-oz-surface-2 border border-oz-border transition-all duration-200 ease-oz hover:bg-oz-border hover:border-oz-ink-500 shadow-sm;
     }
     .oz-btn-primary {
-        @apply oz-btn border-oz-ink-300 hover:border-oz-ink-50;
+        @apply oz-btn border-oz-ink-300/60 hover:border-oz-ink-50 hover:shadow-[0_4px_12px_rgba(0,0,0,0.2)];
+    }
+    .oz-btn-gold {
+        @apply oz-btn bg-oz-gold-400 border-oz-gold-400 text-oz-bg font-semibold hover:bg-oz-amber-500 hover:border-oz-amber-500;
     }
     .oz-badge-oz {
-        @apply inline-flex items-center justify-center px-1.5 py-0.5 rounded font-display text-xs tracking-wide bg-oz-gold-400 text-oz-bg;
+        @apply inline-flex items-center justify-center px-2 py-0.5 rounded-md font-display text-xs tracking-wider bg-oz-gold-400 text-oz-bg shadow-[0_2px_4px_rgba(245,194,75,0.25)];
     }
     .oz-subtabs-bar {
-        @apply rounded-lg border border-oz-border/90 bg-oz-surface/85 p-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.16)] backdrop-blur-[1px];
-        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.72), rgba(19, 25, 33, 0.86));
+        @apply rounded-xl border border-oz-border/60 bg-oz-surface/90 p-1.5 shadow-[0_4px_20px_rgba(0,0,0,0.14)] backdrop-blur-sm;
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.75), rgba(19, 25, 33, 0.88));
+    }
+    /* Utility: smooth glow on focus */
+    .oz-focus-glow:focus {
+        @apply ring-2 ring-oz-gold-400/30 ring-offset-2 ring-offset-oz-bg;
+    }
+    /* Divider with gradient */
+    .oz-divider {
+        @apply h-px w-full;
+        background: linear-gradient(90deg, transparent, rgba(154, 167, 182, 0.2) 20%, rgba(154, 167, 182, 0.2) 80%, transparent);
     }
 }

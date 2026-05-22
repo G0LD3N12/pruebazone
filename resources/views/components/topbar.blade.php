@@ -7,9 +7,9 @@
         : $servers;
 @endphp
 
-<div class="bg-oz-surface-2 border-b border-oz-border">
+<div class="bg-oz-surface-2/80 border-b border-oz-border/50 backdrop-blur-sm">
     <div class="oz-container px-4">
-        <div class="flex items-center justify-between h-9 text-xs">
+        <div class="flex items-center justify-between h-10 text-xs">
             {{-- IPs estilo FenixZone: text-based con separadores | --}}
             <div class="flex items-center gap-2 min-w-0">
                 <span class="oz-pulse-dot shrink-0" title="Servidores en línea"></span>
@@ -51,18 +51,18 @@
             </div>
 
             {{-- Sociales (Lucide 14px) --}}
-            <div class="flex items-center gap-1 shrink-0 ml-3">
+            <div class="flex items-center gap-0.5 shrink-0 ml-3">
                 <a href="#" target="_blank" rel="noopener" title="Discord oficial"
-                   class="p-1.5 text-oz-ink-300 hover:text-oz-ink-50 transition-colors duration-150">
-                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                   class="p-2 text-oz-ink-300 hover:text-oz-gold-400 hover:bg-white/[0.04] rounded-lg transition-all duration-150">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
                 </a>
                 <a href="#" target="_blank" rel="noopener" title="Facebook"
-                   class="p-1.5 text-oz-ink-300 hover:text-oz-ink-50 transition-colors duration-150">
-                    <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+                   class="p-2 text-oz-ink-300 hover:text-oz-gold-400 hover:bg-white/[0.04] rounded-lg transition-all duration-150">
+                    <i data-lucide="facebook" class="w-4 h-4"></i>
                 </a>
                 <a href="#" target="_blank" rel="noopener" title="YouTube"
-                   class="p-1.5 text-oz-ink-300 hover:text-oz-ink-50 transition-colors duration-150">
-                    <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+                   class="p-2 text-oz-ink-300 hover:text-oz-gold-400 hover:bg-white/[0.04] rounded-lg transition-all duration-150">
+                    <i data-lucide="youtube" class="w-4 h-4"></i>
                 </a>
             </div>
         </div>
