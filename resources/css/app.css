@@ -1,0 +1,201 @@
+/* Bunny Fonts (privacidad, drop-in replacement de Google Fonts) */
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600,700|jetbrains-mono:400,500,600|bebas-neue:400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background-color: theme('colors.oz.bg');
+        color-scheme: dark;
+    }
+    body {
+        @apply bg-oz-bg text-oz-ink-50 font-sans antialiased;
+        font-feature-settings: 'cv11', 'ss01';
+        overflow-x: hidden;
+        background-image:
+            linear-gradient(180deg, rgba(11, 15, 20, 0.36) 0%, rgba(11, 15, 20, 0.58) 42%, rgba(11, 15, 20, 0.82) 100%),
+            radial-gradient(circle at 50% 0%, rgba(245, 194, 75, 0.10), transparent 34rem),
+            url('/images/backgrounds/omegazone-skyline.jpg');
+        background-attachment: fixed, fixed, fixed;
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+    /* Scrollbar dark */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: theme('colors.oz.bg'); }
+    ::-webkit-scrollbar-thumb {
+        background: theme('colors.oz.surface-2');
+        border-radius: 8px;
+        border: 2px solid theme('colors.oz.bg');
+    }
+    ::-webkit-scrollbar-thumb:hover { background: theme('colors.oz.border'); }
+    /* Selection */
+    ::selection { background: theme('colors.oz.gold-400'); color: theme('colors.oz.bg'); }
+    /* Focus ring */
+    :focus-visible {
+        outline: 2px solid theme('colors.oz.ink-300');
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+    /* Inputs */
+    input, textarea, select {
+        @apply bg-oz-surface-2 border-oz-border text-oz-ink-50 placeholder-oz-ink-500;
+    }
+    input:focus, textarea:focus, select:focus {
+        @apply border-oz-ink-300 ring-1 ring-oz-ink-300;
+    }
+    /* Lucide icons inherit currentColor + size from parent */
+    [data-lucide] {
+        width: 1em;
+        height: 1em;
+        flex-shrink: 0;
+    }
+}
+
+@layer components {
+    .oz-container {
+        @apply mx-auto w-full max-w-[1180px];
+    }
+    .oz-page-shell {
+        @apply relative isolate mx-auto w-full max-w-[1180px] px-1 py-2 sm:px-2 lg:px-3;
+    }
+    .oz-page-shell::before {
+        content: '';
+        position: absolute;
+        inset: -14px -18px auto -18px;
+        height: 240px;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: 28px;
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(245, 194, 75, 0.11), transparent 58%),
+            linear-gradient(90deg, transparent, rgba(18, 24, 32, 0.22) 18%, rgba(18, 24, 32, 0.26) 50%, rgba(18, 24, 32, 0.22) 82%, transparent);
+        mask-image: linear-gradient(180deg, black 0%, black 52%, transparent 100%);
+    }
+    .oz-card {
+        @apply rounded-lg border border-oz-border/90 bg-oz-surface/90 shadow-[0_10px_28px_rgba(0,0,0,0.22)] backdrop-blur-[1px];
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.78), rgba(19, 25, 33, 0.9));
+    }
+    .oz-card-title {
+        @apply border-b border-oz-border/90 px-4 py-3 text-sm font-semibold text-oz-ink-50;
+        background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0));
+    }
+    .oz-info-row {
+        @apply flex h-10 min-w-0 items-center justify-between gap-3 border-b border-oz-border/85 px-4 text-sm last:border-b-0;
+    }
+    .oz-info-row > .oz-info-label {
+        @apply flex min-w-0 items-center gap-2 text-oz-ink-300 font-normal whitespace-nowrap;
+    }
+    .oz-info-row > .oz-info-value {
+        @apply min-w-0 text-oz-ink-50 font-medium tabular-nums text-right;
+    }
+    .oz-side-link {
+        @apply flex items-center gap-2 px-4 py-2 text-sm text-oz-ink-300 transition-all duration-150 ease-oz hover:bg-white/[0.045] hover:text-oz-ink-50 hover:pl-5;
+    }
+    .oz-side-link.is-active {
+        @apply bg-white/[0.055] pl-5 text-oz-ink-50;
+    }
+    .oz-side-link::before {
+        content: '»';
+        @apply text-oz-gold-400 font-bold;
+    }
+    .oz-side-link:hover::before {
+        @apply text-oz-gold-400;
+    }
+    .oz-side-link.is-active::before {
+        @apply text-oz-gold-400;
+    }
+    .oz-pulse-dot {
+        @apply inline-block w-1.5 h-1.5 rounded-full bg-oz-green-500 animate-pulse-dot;
+        box-shadow: 0 0 6px theme('colors.oz.green-500');
+    }
+    .oz-main-tabs-wrap {
+        @apply relative z-20 bg-transparent;
+    }
+    .oz-main-tabs {
+        @apply relative flex h-[44px] items-end justify-start gap-1 overflow-visible px-2 pt-1 sm:px-3;
+    }
+    .oz-main-tabs::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(245, 194, 75, 0.38) 14%, rgba(154, 167, 182, 0.24) 50%, rgba(245, 194, 75, 0.25) 86%, transparent);
+        pointer-events: none;
+    }
+    .oz-main-tabs > li {
+        @apply flex-1 sm:flex-none;
+    }
+    .oz-tab {
+        @apply relative -mb-px inline-flex h-[35px] w-full min-w-0 items-center justify-center rounded-t-lg border border-b-0 border-[#202832] px-3 font-display text-lg uppercase tracking-wide text-[#203040] transition-all duration-150 ease-oz sm:w-auto sm:min-w-[148px] sm:px-5 sm:text-2xl;
+        background: linear-gradient(180deg, #f4f7fa 0%, #d9e0e6 52%, #bac4cd 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 0 rgba(0, 0, 0, 0.18),
+            0 -1px 0 rgba(255, 255, 255, 0.10),
+            0 6px 16px rgba(0, 0, 0, 0.18);
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+    .oz-tab:hover {
+        @apply text-[#0d2237];
+        background: linear-gradient(180deg, #ffffff 0%, #e8eef4 52%, #c6d0da 100%);
+        transform: translateY(-1px);
+    }
+    .oz-tab.is-active {
+        @apply h-[40px] border-[#26313d] text-[#0f334d];
+        background: linear-gradient(180deg, #ffffff 0%, #edf3f8 54%, #d6e0e8 100%);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 1),
+            inset 0 -3px 0 theme('colors.oz.gold-400'),
+            0 -1px 0 rgba(255, 255, 255, 0.18),
+            0 10px 22px rgba(0, 0, 0, 0.22);
+    }
+    .oz-tab.is-active::after {
+        content: '';
+        @apply absolute -bottom-px left-3 right-3 h-0.5 rounded-full bg-oz-gold-400;
+    }
+    .oz-subtab {
+        @apply relative rounded-md px-3 py-2 text-xs font-medium text-oz-ink-300 transition-all duration-150 ease-oz hover:bg-white/[0.045] hover:text-oz-ink-50 whitespace-nowrap;
+    }
+    .oz-subtab.is-active {
+        @apply bg-white/[0.06] text-oz-ink-50;
+    }
+    .oz-subtab.is-active::after {
+        content: '';
+        @apply absolute bottom-0 left-2 right-2 h-0.5 bg-oz-gold-400 rounded-full;
+    }
+    .oz-quick-action {
+        @apply flex min-h-[104px] flex-col items-center justify-center gap-3 rounded-lg border border-oz-border/90 bg-oz-surface/90 p-4 text-center shadow-[0_10px_26px_rgba(0,0,0,0.20)] backdrop-blur-[1px] transition-all duration-200 ease-oz hover:-translate-y-0.5 hover:border-oz-gold-400/70 hover:bg-oz-surface-2/95;
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.86), rgba(19, 25, 33, 0.92));
+    }
+    .oz-quick-action .oz-qa-icon {
+        @apply flex h-11 w-11 items-center justify-center rounded-lg border border-oz-border bg-oz-surface-2 text-2xl text-oz-ink-50 transition-all duration-200 ease-oz;
+    }
+    .oz-quick-action:hover .oz-qa-icon {
+        @apply border-oz-ink-300 bg-oz-border;
+    }
+    .oz-quick-action .oz-qa-label {
+        @apply inline-flex min-h-[30px] w-full items-center justify-center rounded-md bg-oz-gold-400 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-oz-bg shadow-[inset_0_-1px_0_rgba(0,0,0,0.25)] transition-all duration-200 ease-oz;
+    }
+    .oz-quick-action:hover .oz-qa-label {
+        @apply bg-oz-amber-500;
+    }
+    .oz-btn {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium text-oz-ink-50 bg-oz-surface-2 border border-oz-border transition-colors duration-150 ease-oz hover:bg-oz-border hover:border-oz-ink-500;
+    }
+    .oz-btn-primary {
+        @apply oz-btn border-oz-ink-300 hover:border-oz-ink-50;
+    }
+    .oz-badge-oz {
+        @apply inline-flex items-center justify-center px-1.5 py-0.5 rounded font-display text-xs tracking-wide bg-oz-gold-400 text-oz-bg;
+    }
+    .oz-subtabs-bar {
+        @apply rounded-lg border border-oz-border/90 bg-oz-surface/85 p-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.16)] backdrop-blur-[1px];
+        background-image: linear-gradient(180deg, rgba(31, 40, 51, 0.72), rgba(19, 25, 33, 0.86));
+    }
+}
