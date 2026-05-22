@@ -14,31 +14,36 @@
     <x-gta-silhouette />
 
     {{-- Header reducido (solo logo, sin avatar/quick-links porque es guest) --}}
-    <div class="border-b border-oz-border bg-gradient-to-b from-oz-bg via-oz-surface to-oz-bg">
-        <div class="max-w-7xl mx-auto px-4 h-28 flex items-center justify-center">
-            <a href="/" class="flex flex-col items-center text-center select-none">
-                <span class="flex items-center gap-2 leading-none">
-                    <svg class="w-6 h-6 text-oz-gold-400 -mt-1" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <path d="M3 8l4 3 5-7 5 7 4-3-2 11H5L3 8zm2.6 9h12.8" stroke="currentColor" stroke-width="0.5"/>
-                    </svg>
-                    <span class="font-display text-4xl md:text-5xl tracking-wider text-oz-gold-400">OMEGAZONE</span>
+    <div class="border-b border-oz-border/50 bg-gradient-to-b from-oz-surface/80 via-oz-surface/60 to-transparent backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-4 h-32 flex items-center justify-center">
+            <a href="/" class="flex flex-col items-center text-center select-none group">
+                <span class="flex items-center gap-3 leading-none">
+                    <div class="relative">
+                        <svg class="w-8 h-8 text-oz-gold-400 transition-transform duration-300 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3 8l4 3 5-7 5 7 4-3-2 11H5L3 8zm2.6 9h12.8" stroke="currentColor" stroke-width="0.5"/>
+                        </svg>
+                        <div class="absolute inset-0 bg-oz-gold-400/20 blur-xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <span class="font-display text-4xl md:text-5xl tracking-wider text-oz-gold-400 group-hover:text-oz-amber-500 transition-colors duration-300">OMEGAZONE</span>
                 </span>
-                <span class="font-display text-sm tracking-[0.5em] text-oz-ink-300 mt-1">SERVIDOR ROLEPLAY</span>
+                <span class="font-display text-sm tracking-[0.5em] text-oz-ink-400 mt-2 group-hover:text-oz-ink-300 transition-colors duration-300">SERVIDOR ROLEPLAY</span>
             </a>
         </div>
     </div>
 
     {{-- Card central --}}
-    <main class="flex-1 flex items-center justify-center px-4 py-12">
+    <main class="flex-1 flex items-center justify-center px-4 py-16">
         <div class="w-full max-w-md">
             {{ $slot }}
         </div>
     </main>
 
     {{-- Footer slim --}}
-    <footer class="border-t border-oz-border">
-        <div class="max-w-7xl mx-auto px-4 h-12 flex items-center justify-center text-xs text-oz-ink-500">
+    <footer class="border-t border-oz-border/40">
+        <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-center gap-6 text-xs text-oz-ink-500">
             <span>OmegaZone Roleplay © 2011 — {{ now()->year }}</span>
+            <span class="text-oz-border">|</span>
+            <a href="#" class="hover:text-oz-ink-300 transition-colors">Soporte</a>
         </div>
     </footer>
 </body>

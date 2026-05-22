@@ -93,13 +93,18 @@
     </main>
 
     {{-- Footer slim --}}
-    <footer class="border-t border-oz-border mt-12">
-        <div class="oz-container px-4 h-12 flex items-center justify-between text-xs text-oz-ink-500">
-            <span>OmegaZone Roleplay © 2011 — {{ now()->year }}</span>
-            <div class="flex items-center gap-4">
+    <footer class="border-t border-oz-border/40 mt-12 bg-oz-surface/30 backdrop-blur-sm">
+        <div class="oz-container px-4 h-14 flex items-center justify-between text-xs text-oz-ink-500">
+            <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-oz-gold-400/60" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M3 8l4 3 5-7 5 7 4-3-2 11H5L3 8zm2.6 9h12.8" stroke="currentColor" stroke-width="0.5"/>
+                </svg>
+                <span>OmegaZone Roleplay © 2011 — {{ now()->year }}</span>
+            </span>
+            <div class="flex items-center gap-6">
                 <a href="#" class="hover:text-oz-ink-300 transition-colors">Términos</a>
                 <a href="#" class="hover:text-oz-ink-300 transition-colors">Privacidad</a>
-                <a href="#" class="hover:text-oz-ink-300 transition-colors">Soporte</a>
+                <a href="#" class="hover:text-oz-gold-400 transition-colors font-medium">Soporte</a>
             </div>
         </div>
     </footer>

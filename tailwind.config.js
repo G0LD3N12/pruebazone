@@ -36,19 +36,27 @@ export default {
             keyframes: {
                 'pulse-dot': {
                     '0%, 100%': { opacity: '1', transform: 'scale(1)' },
-                    '50%': { opacity: '0.5', transform: 'scale(1.15)' },
+                    '50%': { opacity: '0.6', transform: 'scale(1.2)' },
                 },
                 'fade-in-up': {
-                    '0%': { opacity: '0', transform: 'translateY(8px)' },
+                    '0%': { opacity: '0', transform: 'translateY(12px)' },
                     '100%': { opacity: '1', transform: 'translateY(0)' },
+                },
+                'shimmer': {
+                    '0%': { backgroundPosition: '-200% 0' },
+                    '100%': { backgroundPosition: '200% 0' },
                 },
             },
             animation: {
-                'pulse-dot': 'pulse-dot 1.6s ease-in-out infinite',
-                'fade-in-up': 'fade-in-up 200ms cubic-bezier(0.4, 0, 0.2, 1)',
+                'pulse-dot': 'pulse-dot 2s ease-in-out infinite',
+                'fade-in-up': 'fade-in-up 300ms cubic-bezier(0.4, 0, 0.2, 1)',
+                'shimmer': 'shimmer 2s linear infinite',
             },
             transitionTimingFunction: {
                 'oz': 'cubic-bezier(0.4, 0, 0.2, 1)',
+            },
+            transitionDuration: {
+                '250': '250ms',
             },
         },
     },

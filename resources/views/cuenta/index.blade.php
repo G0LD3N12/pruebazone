@@ -64,12 +64,14 @@
     activeOption="principal">
 
     {{-- ═════════ Card "Información de tu cuenta" ═════════ --}}
-    <section class="oz-card overflow-hidden">
-        <div class="oz-card-title flex items-center gap-2">
-            <img src="{{ asset('images/icons/panel/tarjeta.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+    <section class="oz-card oz-card-glow overflow-hidden">
+        <div class="oz-card-title flex items-center gap-2.5">
+            <div class="flex items-center justify-center w-6 h-6 rounded-lg bg-oz-gold-400/10">
+                <img src="{{ asset('images/icons/panel/tarjeta.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+            </div>
             <span>Información de tu cuenta</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border">
+        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border/50">
             {{-- Columna izquierda --}}
             <div>
                 <x-info-row asset="tarjeta.png" label="Nombre completo">
@@ -173,11 +175,13 @@
 
     {{-- ═════════ Card "Inventario" ═════════ --}}
     <section class="oz-card overflow-hidden">
-        <div class="oz-card-title flex items-center gap-2">
-            <img src="{{ asset('images/icons/panel/herramientas.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+        <div class="oz-card-title flex items-center gap-2.5">
+            <div class="flex items-center justify-center w-6 h-6 rounded-lg bg-oz-amber-500/10">
+                <img src="{{ asset('images/icons/panel/herramientas.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+            </div>
             <span>Inventario</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border">
+        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border/50">
             <div>
                 @foreach ($inventoryLeft as $item)
                     <x-info-row :asset="$item['asset']" :label="$item['label']">
@@ -205,46 +209,48 @@
 
     {{-- ═════════ Card "Habilidades en trabajos" ═════════ --}}
     <section class="oz-card overflow-hidden">
-        <div class="oz-card-title flex items-center gap-2">
-            <img src="{{ asset('images/icons/panel/herramientas.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+        <div class="oz-card-title flex items-center gap-2.5">
+            <div class="flex items-center justify-center w-6 h-6 rounded-lg bg-oz-blue-400/10">
+                <img src="{{ asset('images/icons/panel/herramientas.png') }}" alt="" class="w-4 h-4 object-contain" loading="lazy" draggable="false">
+            </div>
             <span>Habilidades en trabajos</span>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border">
+        <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-oz-border/50">
             <div>
-                <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 py-2 text-[11px] uppercase tracking-wider text-oz-ink-500 border-b border-oz-border">
+                <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 py-2.5 text-[11px] uppercase tracking-wider text-oz-ink-500 border-b border-oz-border/50 bg-oz-surface-2/30">
                     <span>Trabajo</span>
                     <span class="text-center">Nivel</span>
                     <span class="text-right">Habilidad</span>
                 </div>
                 @foreach ($skillsLeft as $s)
-                    <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 h-10 items-center text-sm border-b border-oz-border last:border-b-0">
-                        <span class="flex items-center gap-2 text-oz-ink-50 truncate">
+                    <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 h-11 items-center text-sm border-b border-oz-border/50 last:border-b-0 hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5 text-oz-ink-50 truncate">
                             <img src="{{ asset('images/icons/panel/'.$jobIcon($s->job->slug)) }}" alt="" class="w-4 h-4 object-contain shrink-0" loading="lazy" draggable="false">
                             <span class="truncate">{{ $s->job->name }}</span>
                         </span>
                         <span class="font-mono text-oz-ink-300 tabular-nums w-6 text-center">{{ $s->level }}</span>
                         <div class="flex items-center gap-2">
-                            <x-progress-bar :value="$s->skill_points" :max="50" color="bg-oz-ink-300" />
+                            <x-progress-bar :value="$s->skill_points" :max="50" color="bg-oz-blue-400" />
                             <span class="text-[10px] font-mono text-oz-ink-500 tabular-nums whitespace-nowrap">{{ $s->skill_points }}/50</span>
                         </div>
                     </div>
                 @endforeach
             </div>
             <div>
-                <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 py-2 text-[11px] uppercase tracking-wider text-oz-ink-500 border-b border-oz-border">
+                <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 py-2.5 text-[11px] uppercase tracking-wider text-oz-ink-500 border-b border-oz-border/50 bg-oz-surface-2/30">
                     <span>Trabajo</span>
                     <span class="text-center">Nivel</span>
                     <span class="text-right">Habilidad</span>
                 </div>
                 @foreach ($skillsRight as $s)
-                    <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 h-10 items-center text-sm border-b border-oz-border last:border-b-0">
-                        <span class="flex items-center gap-2 text-oz-ink-50 truncate">
+                    <div class="grid grid-cols-[1fr_auto_minmax(0,140px)] gap-3 px-4 h-11 items-center text-sm border-b border-oz-border/50 last:border-b-0 hover:bg-white/[0.02] transition-colors">
+                        <span class="flex items-center gap-2.5 text-oz-ink-50 truncate">
                             <img src="{{ asset('images/icons/panel/'.$jobIcon($s->job->slug)) }}" alt="" class="w-4 h-4 object-contain shrink-0" loading="lazy" draggable="false">
                             <span class="truncate">{{ $s->job->name }}</span>
                         </span>
                         <span class="font-mono text-oz-ink-300 tabular-nums w-6 text-center">{{ $s->level }}</span>
                         <div class="flex items-center gap-2">
-                            <x-progress-bar :value="$s->skill_points" :max="50" color="bg-oz-ink-300" />
+                            <x-progress-bar :value="$s->skill_points" :max="50" color="bg-oz-blue-400" />
                             <span class="text-[10px] font-mono text-oz-ink-500 tabular-nums whitespace-nowrap">{{ $s->skill_points }}/50</span>
                         </div>
                     </div>
@@ -255,12 +261,14 @@
 
     {{-- Flash de éxito al cambiar email --}}
     @if (session('status') === 'email-updated')
-        <div class="oz-card p-4 flex items-center gap-3 border-oz-green-500/40"
+        <div class="oz-card p-4 flex items-center gap-4 border-oz-green-500/30 bg-oz-green-500/5"
              x-data="{ visible: true }" x-show="visible"
              x-init="setTimeout(() => visible = false, 5000)">
-            <i data-lucide="check-circle" class="w-5 h-5 text-oz-green-500"></i>
-            <span class="text-sm text-oz-ink-50">Tu correo electrónico fue actualizado correctamente.</span>
-            <button @click="visible = false" class="ml-auto text-oz-ink-500 hover:text-oz-ink-50">
+            <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-oz-green-500/10">
+                <i data-lucide="check-circle" class="w-5 h-5 text-oz-green-500"></i>
+            </div>
+            <span class="text-sm text-oz-ink-50 flex-1">Tu correo electrónico fue actualizado correctamente.</span>
+            <button @click="visible = false" class="p-2 text-oz-ink-500 hover:text-oz-ink-50 hover:bg-white/5 rounded-lg transition-all">
                 <i data-lucide="x" class="w-4 h-4"></i>
             </button>
         </div>
